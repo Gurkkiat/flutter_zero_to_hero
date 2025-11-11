@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:my_application/views/widget_tree.dart';
 import 'package:my_application/views/widgets/hero_widget.dart';
 
-TextEditingController controllerEmail = TextEditingController();
-TextEditingController controllerPw = TextEditingController();
-String confirmedGmail = 'kerkerkt66@nu.ac.th';
-String confirmedPw = 'nu857198';
-
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, required this.title});
+
+  final String title;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
+  TextEditingController controllerEmail = TextEditingController(text: '123');
+  TextEditingController controllerPw = TextEditingController(text: '456');
+  String confirmedGmail = '123';
+  String confirmedPw = '456';
 
   @override
   void dispose() {
@@ -24,57 +25,56 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
-  void initState() {
-    print('initState');
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: Padding(
-        padding: EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            HeroWidget(title: 'Login'),
-            SizedBox(height: 20),
-            TextField(
-              controller: controllerEmail,
-              decoration: InputDecoration(
-                hintText: 'Gmail',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20.0),
+      body: Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(20.0),
+            child: Column(
+              children: [
+                HeroWidget(title: widget.title,),
+                SizedBox(height: 20),
+                TextField(
+                  controller: controllerEmail,
+                  decoration: InputDecoration(
+                    hintText: 'Gmail',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                  ),
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
                 ),
-              ),
-              onEditingComplete: () {
-                setState(() {});
-              },
-            ),
-            SizedBox(height: 10),
-            TextField(
-              controller: controllerPw,
-              decoration: InputDecoration(
-                hintText: 'Password',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20.0),
+                SizedBox(height: 10),
+                TextField(
+                  controller: controllerPw,
+                  decoration: InputDecoration(
+                    hintText: 'Password',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                  ),
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
                 ),
-              ),
-              onEditingComplete: () {
-                setState(() {});
-              },
+                SizedBox(height: 20.0),
+                ElevatedButton(
+                  onPressed: () {
+                    onLoginPressed();
+                  },
+                  child: Text(widget.title),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 40.0),
+                  ),
+                ),
+                SizedBox(height: 50,)
+              ],
             ),
-            SizedBox(height: 20.0),
-            ElevatedButton(
-              onPressed: () {
-                onLoginPressed();
-              },
-              child: Text('Login'),
-              style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 40.0),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
