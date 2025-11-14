@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:my_application/views/pages/login_page.dart';
+import 'package:my_application/views/pages/onboarding_page.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -15,7 +16,7 @@ class WelcomePage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Lottie.asset('assets/lotties/Home 3d illustration.json', height: 400),
+                Lottie.asset('assets/lotties/Logo.json', height: 400),
                 FittedBox(
                   child: Text(
                     'Flutter Mapp',
@@ -33,15 +34,15 @@ class WelcomePage extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) {
-                          return LoginPage(title: 'Register',);
+                          return OnboardingPage();
                         },
                       ),
                     );
                   },
-                  child: Text('Get Started'),
                   style: FilledButton.styleFrom(
                     minimumSize: Size(double.infinity, 40.0)
                   ),
+                  child: Text('Get Started'),
                 ),
                 TextButton(
                   onPressed: () {
@@ -49,15 +50,15 @@ class WelcomePage extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) {
-                          return LoginPage(title: 'Login',);
+                          return LoginPage(title: 'Login');
                         },
                       ),
                     );
                   },
-                  child: Text('LOGIN'),
                   style: FilledButton.styleFrom(
                     minimumSize: Size(double.infinity, 40.0),
                   ),
+                  child: Text('Login'),
                 ),
               ],
             ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:my_application/views/widget_tree.dart';
-import 'package:my_application/views/widgets/hero_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.title});
@@ -34,7 +34,10 @@ class _LoginPageState extends State<LoginPage> {
             padding: EdgeInsets.all(20.0),
             child: Column(
               children: [
-                HeroWidget(title: widget.title,),
+                Lottie.asset(
+                  'assets/lotties/Home 3d illustration.json',
+                  height: 400,
+                ),
                 SizedBox(height: 20),
                 TextField(
                   controller: controllerEmail,
@@ -62,7 +65,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                 ),
                 SizedBox(height: 20.0),
-                ElevatedButton(
+                FilledButton(
                   onPressed: () {
                     onLoginPressed();
                   },
@@ -82,16 +85,15 @@ class _LoginPageState extends State<LoginPage> {
 
   void onLoginPressed() {
     if (confirmedGmail == controllerEmail.text && confirmedPw == controllerPw.text) {
-      Navigator.pushReplacement(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
           builder: (context) {
             return WidgetTree();
           },
         ),
+        (route) => false,
       );
-    } else {
-      print('Enter Gmail and Password');
     }
   }
 }

@@ -3,4 +3,4 @@
 import 'package:flutter/material.dart';
 
 ValueNotifier <int> selectedPageNotifier = ValueNotifier(0);
-ValueNotifier <bool> isDartModeNotifier = ValueNotifier(false);
+ValueNotifier <bool> isDarkModeNotifier = ValueNotifier(false);
