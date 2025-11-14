@@ -40,7 +40,7 @@ class WelcomePage extends StatelessWidget {
                     );
                   },
                   style: FilledButton.styleFrom(
-                    minimumSize: Size(double.infinity, 40.0)
+                    minimumSize: Size(double.infinity, 40.0),
                   ),
                   child: Text('Get Started'),
                 ),

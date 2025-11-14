@@ -11,7 +11,14 @@ class KTextStyle {
     fontWeight: FontWeight.bold,
   );
 
-  static const TextStyle description = TextStyle(
-    fontSize: 16.0,
-  );
+  static const TextStyle description = TextStyle(fontSize: 16.0);
+
+  KTextStyle(String elementAt);
+}
+
+class KValue {
+  static const keyConcepts = 'Key Concepts';
+  static const cleanUi = 'Clean UI';
+  static const fixbugs = 'Fix Bugs';
+  static const basicLayout = 'Basic Layout';
 }

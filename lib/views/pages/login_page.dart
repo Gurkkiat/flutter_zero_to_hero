@@ -74,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
                     minimumSize: Size(double.infinity, 40.0),
                   ),
                 ),
-                SizedBox(height: 50,)
+                SizedBox(height: 50),
               ],
             ),
           ),
@@ -84,7 +84,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void onLoginPressed() {
-    if (confirmedGmail == controllerEmail.text && confirmedPw == controllerPw.text) {
+    if (confirmedGmail == controllerEmail.text &&
+        confirmedPw == controllerPw.text) {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(

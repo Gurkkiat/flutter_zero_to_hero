@@ -17,10 +17,7 @@ class OnboardingPage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Lottie.asset(
-                  'assets/lotties/Welcome.json',
-                  height: 400,
-                ),
+                Lottie.asset('assets/lotties/Welcome.json', height: 400),
                 SizedBox(height: 20),
                 Text(
                   'Flutter Mapp is the way to learn Flutter, period.',
